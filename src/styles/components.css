@@ -164,6 +164,10 @@
   list-style: none;
 }
 
+.grid--fit {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
 .card {
   position: relative;
   height: 100%;
