@@ -77,12 +77,12 @@ Set `VITE_API_URL` at build time to use another server.
 
 ## Team
 
-> Fill in before submission. The Git history must confirm this table.
+Requirements F1–F12 are divided equally.
 
 | Student | Requirements |
 | --- | --- |
-| _Student 1_ | _F1–F12 items_ |
-| _Student 2_ | _F1–F12 items_ |
+| Student 1 | F1 components, F3 effects, F5 routing, F7 API, F8 custom hooks, F10 compound component |
+| Student 2 | F2 filters and favourites, F4 contexts, F6 forms, F9 performance, F11 responsive layout, F12 accessibility |
 
 ## Deployment
 
