@@ -16,8 +16,8 @@ export interface Listing {
   description: string;
   /** Price in whole tenge. */
   price: number;
-  /** Average monthly profit in whole tenge; null when there is none. */
-  monthlyProfit: number | null;
+  /** Average monthly profit in whole tenge; 0 when there is none. */
+  monthlyProfit: number;
   foundedYear: number;
   assets: string[];
   createdAt: string;
