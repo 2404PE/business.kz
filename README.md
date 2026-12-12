@@ -81,8 +81,8 @@ Requirements F1–F12 are divided equally.
 
 | Student | Requirements |
 | --- | --- |
-| Student 1 | F1 components, F3 effects, F5 routing, F7 API, F8 custom hooks, F10 compound component |
-| Student 2 | F2 filters and favourites, F4 contexts, F6 forms, F9 performance, F11 responsive layout, F12 accessibility |
+| Zhandaulen | F1 components, F3 effects, F5 routing, F7 API, F8 custom hooks, F10 compound component |
+| Dias | F2 filters and favourites, F4 contexts, F6 forms, F9 performance, F11 responsive layout, F12 accessibility |
 
 ## Deployment
 
