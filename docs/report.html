@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>business.kz — project report</title>
+<style>
+@page { size: A4; margin: 18mm 18mm 20mm; }
+body { font: 10.5pt/1.45 Calibri, Arial, sans-serif; color: #14213d; margin: 0; }
+h1 { font-size: 24pt; line-height: 1.15; margin: 0 0 4mm; }
+h2 { font-size: 15pt; color: #0b6b56; margin: 7mm 0 2mm; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 4mm 0 1mm; break-after: avoid; }
+p, ul { margin: 0 0 2.5mm; } ul { padding-left: 5mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; break-inside: avoid; }
+th, td { border: 1px solid #cfcabf; padding: 1.4mm 2mm; text-align: left; vertical-align: top; }
+th { background: #ddf1ec; }
+code { font: 9.5pt Consolas, monospace; }
+pre { background: #f3f1ec; padding: 3mm; font: 9pt/1.4 Consolas, monospace; margin: 2mm 0 4mm; break-inside: avoid; }
+.meta { background: #ddf1ec; padding: 4mm; margin: 4mm 0; }
+.meta p { margin: 0; }
+figure { margin: 3mm 0; break-inside: avoid; } figcaption { font-size: 9pt; color: #52525b; }
+img { border: 1px solid #cfcabf; }
+svg { width: 100%; height: auto; } svg text { font: 12px Calibri, Arial, sans-serif; fill: #14213d; text-anchor: middle; }
+svg rect { fill: #fff; stroke: #7a736b; } svg .g rect { fill: #ddf1ec; stroke: #0b6b56; } svg path { stroke: #7a736b; fill: none; }
+.pair { display: flex; gap: 4mm; align-items: flex-start; }
+</style>
+</head>
+<body>
+<h1>business.kz: a marketplace of businesses and startups</h1>
+<p>Project report. SFT6311 Front-end Development, year 3, semester 1. Almaty, 2026.</p>
+<div class="meta">
+<p><b>Students:</b> [Student 1 full name], [Student 2 full name]</p>
+<p><b>Repository:</b> [link] &nbsp; <b>Live demo:</b> [link, or “runs locally with npm install and npm start”]</p>
+</div>
+
+<h2>1. Topic and target users</h2>
+<p>Selling a small business in Kazakhstan usually happens through general classified boards. They treat a coffee shop like a used sofa: there is a price and a phone number, but no monthly profit, payback time or list of what is included. Closed startups have it worse, because their code, domain and audience simply disappear. business.kz gives these offers one catalogue with the numbers a buyer compares.</p>
+<table>
+<tr><th>User</th><th>Problem</th><th>What the application gives</th></tr>
+<tr><td>First-time buyer</td><td>Wants to start with working revenue, cannot compare offers</td><td>Search, filters, sorting by price and profit, payback in months</td></tr>
+<tr><td>Owner of a business</td><td>Wants to leave the business without closing it</td><td>A form that publishes a listing at once</td></tr>
+<tr><td>Founder of a closed startup</td><td>Has an unused product, domain and code</td><td>A separate listing type and a list of included assets</td></tr>
+</table>
+<figure class="pair"><img src="screenshots/listings-1280.png" style="width:74%" alt="Catalogue at 1280 pixels"><img src="screenshots/listings-360.png" style="width:20.8%" alt="Catalogue at 360 pixels"></figure>
+<figcaption>Figure 1. The catalogue at 1280 px and at 360 px.</figcaption>
+
+<h2>2. Components and routes</h2>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="Component tree">
+<path d="M380 34V50M380 80V96M380 126V142M380 142H70M380 142H690M70 142V158M194 142V158M318 142V158M442 142V158M566 142V158M690 142V158M194 202V232M318 202V232M442 202V232M566 202V232M70 202V232M194 262V282M442 262V282M318 262V282M566 262V282"/>
+<g class="g"><rect x="250" y="4" width="260" height="30"/><rect x="250" y="50" width="260" height="30"/></g>
+<text x="380" y="24">SettingsProvider › FavoritesProvider</text><text x="380" y="70">BrowserRouter › App (Routes)</text>
+<rect x="250" y="96" width="260" height="30"/><text x="380" y="116">Layout: Header, main, footer</text>
+<g><rect x="12" y="158" width="116" height="44"/><rect x="136" y="158" width="116" height="44"/><rect x="260" y="158" width="116" height="44"/><rect x="384" y="158" width="116" height="44"/><rect x="508" y="158" width="116" height="44"/><rect x="632" y="158" width="116" height="44"/></g>
+<text x="70" y="177">HomePage</text><text x="70" y="193">/</text>
+<text x="194" y="177">ListingsPage</text><text x="194" y="193">/listings</text>
+<text x="318" y="177">ListingPage</text><text x="318" y="193">/listings/:id</text>
+<text x="442" y="177">FavoritesPage</text><text x="442" y="193">/favorites</text>
+<text x="566" y="177">SellPage</text><text x="566" y="193">/sell</text>
+<text x="690" y="177">AboutPage /about</text><text x="690" y="193">NotFoundPage *</text>
+<rect x="12" y="232" width="116" height="30"/><text x="70" y="252">ListingGrid</text>
+<rect x="136" y="232" width="116" height="30"/><text x="194" y="252">FilterBar › Field</text>
+<rect x="260" y="232" width="116" height="30"/><text x="318" y="252">Tabs, Cover</text>
+<rect x="384" y="232" width="116" height="30"/><text x="442" y="252">ListingGrid</text>
+<rect x="508" y="232" width="116" height="30"/><text x="566" y="252">Field × 8</text>
+<rect x="136" y="282" width="116" height="30"/><text x="194" y="302">ListingGrid</text>
+<rect x="260" y="282" width="116" height="30"/><text x="318" y="302">Modal › InquiryForm</text>
+<rect x="384" y="282" width="116" height="30"/><text x="442" y="302">ListingCard</text>
+<rect x="508" y="282" width="116" height="30"/><text x="566" y="302">FormSubmit</text>
+</svg>
+<figcaption>Figure 2. Component tree with routes. Green blocks are providers. ListingGrid always renders ListingCard, which contains Cover and FavoriteButton. Every data page also uses StatusMessage.</figcaption>
+</figure>
+<p>All pages are nested routes of <code>Layout</code>, so the header stays mounted during navigation. Folders follow responsibility: <code>components</code> (reusable UI), <code>pages</code> (one per route), <code>hooks</code>, <code>context</code>, <code>api</code>, <code>utils</code> (pure functions), <code>i18n</code> and <code>styles</code>.</p>
+<h3>Data</h3>
+<p>The data comes from a mock REST API built on json-server. One Node.js process serves both the API and the built application, so the project starts with <code>npm install</code> and <code>npm start</code>. The server accepts only the requests the application needs; messages to sellers contain e-mail addresses and therefore cannot be read back.</p>
+
+<h2>3. State management</h2>
+<p>The rule: state lives in the component that uses it and moves up only when a second place needs it.</p>
+<table>
+<tr><th>State</th><th>Where</th><th>Why</th></tr>
+<tr><td>Search, type, category, sorting</td><td><code>useState</code> in ListingsPage</td><td>Only the catalogue uses it. It is copied to the address, so reload, Back and a shared link restore the filters</td></tr>
+<tr><td>Form values, touched fields, status</td><td><code>useState</code> in useForm</td><td>Belongs to one form and must disappear with it</td></tr>
+<tr><td>Open modal, active tab</td><td><code>useState</code></td><td>Purely visual and local</td></tr>
+<tr><td>Theme and language</td><td>SettingsContext</td><td>Read by almost every component; passing props through all levels would be noise</td></tr>
+<tr><td>Favourites</td><td>FavoritesContext</td><td>Shared by cards, the details page, the favourites page and the counter in the menu</td></tr>
+<tr><td>Data from the server</td><td><code>useFetch</code></td><td>Loaded per page; no global cache is needed at this size</td></tr>
+</table>
+<p>There are two contexts and not one, so that clicking a heart does not re-render components that only read the theme or the language. Form errors are not stored at all: they are calculated from the values, so the two cannot disagree.</p>
+
+<h2>4. Advanced React techniques</h2>
+<h3>Custom hook: useFetch</h3>
+<p><code>useFetch(path)</code> returns <code>data</code>, <code>error</code>, <code>isLoading</code> and <code>retry</code>. Four pages use it. Two decisions matter:</p>
+<ul>
+<li>The effect returns a cleanup that aborts the request. If the user changes a filter quickly, a slow old answer cannot replace a newer one.</li>
+<li>The result is stored with the key of its request. Loading simply means “the stored key is not the current one”, so there is no separate flag to forget.</li>
+</ul>
+<pre>useEffect(() => {
+  const controller = new AbortController();
+  getJson(path, controller.signal).then(
+    (data) => { if (!controller.signal.aborted) setSettled({ key, data }); },
+    (error) => { if (!controller.signal.aborted) setSettled({ key, error }); },
+  );
+  return () => controller.abort();
+}, [key, path]);</pre>
+<p>Other hooks: <code>useForm</code> (two forms), <code>useLocalStorage</code> (theme, language, favourites), <code>useDebouncedValue</code> and <code>useDocumentTitle</code>.</p>
+<h3>Advanced pattern: compound component Tabs</h3>
+<pre>&lt;Tabs defaultValue="about">
+  &lt;Tabs.List label="Listing details">
+    &lt;Tabs.Tab value="about">Description&lt;/Tabs.Tab>
+  &lt;/Tabs.List>
+  &lt;Tabs.Panel value="about">…&lt;/Tabs.Panel>
+&lt;/Tabs></pre>
+<p>The parts share the active tab through an internal context. The page decides which tabs exist and what they contain, while keyboard control and ARIA attributes stay in one file. The alternative, an array of tab objects in a prop, is harder to read when panels hold different markup.</p>
+<h3>Performance optimisations</h3>
+<table>
+<tr><th>Optimisation</th><th>Problem it solves</th><th>Effect</th></tr>
+<tr><td><code>React.memo</code> on ListingCard, <code>useCallback</code> for the toggle</td><td>One click on a heart changes the favourites context and re-renders the whole grid of 24 cards</td><td>Only the card whose <code>isFavorite</code> changed renders again. Without <code>useCallback</code> the toggle prop would be new each time and memo would not help</td></tr>
+<tr><td>Debounced search, 300 ms</td><td>Every key press would send a request</td><td>Measured: typing a seven-letter word sends 1 request instead of 7</td></tr>
+<tr><td><code>React.lazy</code> for three pages</td><td>The first visit downloads forms and details it may never need</td><td>About 10 kB of code leaves the initial bundle. The share is small because most of the bundle is React itself, but it grows with every page</td></tr>
+</table>
+
+<h2>5. Testing</h2>
+<p>26 tests run with <code>npm test</code> (Vitest, React Testing Library, jsdom). They find elements by role and label, as a user does, and replace only the network.</p>
+<table>
+<tr><th>Kind</th><th>Tests</th><th>Examples</th></tr>
+<tr><td>Unit: utilities and hooks</td><td>11</td><td>Payback rounding, form validation, useFetch recovery after an error, debounce delay</td></tr>
+<tr><td>Component</td><td>5</td><td>Card content, error linked to its input, tabs switched with arrow keys</td></tr>
+<tr><td>User interaction and routes</td><td>10</td><td>Filter and reset, empty search, favourites across pages, inquiry from invalid to sent, failed publishing keeps the text</td></tr>
+</table>
+
+<h2>6. Accessibility and responsive layout</h2>
+<h3>Lighthouse (desktop, local build)</h3>
+<table>
+<tr><th>Page</th><th>/</th><th>/listings</th><th>/listings/1</th><th>/favorites</th><th>/sell</th><th>/about</th></tr>
+<tr><td>Accessibility</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td></tr>
+</table>
+<p>The dark theme was checked on the same pages with axe-core: no violations. At 360, 768 and 1280 px no page scrolls horizontally, in Russian or Kazakh.</p>
+<h3>Keyboard walkthrough</h3>
+<p>The walkthrough was run in Chrome with keyboard events only.</p>
+<table>
+<tr><th>Step</th><th>Result</th></tr>
+<tr><td>First Tab on the home page, then Enter</td><td>The skip link appears; the next Tab lands on the first link of the content</td></tr>
+<tr><td>Open the catalogue</td><td>Focus moves to the main area, so the menu need not be passed again</td></tr>
+<tr><td>Search, then add a card to favourites</td><td>The label changes to “Remove from favourites” and focus stays on the button</td></tr>
+<tr><td>Open the message dialog, press Escape</td><td>Focus enters the dialog and returns to the button that opened it</td></tr>
+<tr><td>Enter a wrong e-mail, correct it, send</td><td>An inline error appears and goes away; success is announced</td></tr>
+<tr><td>Arrow keys in the tabs</td><td>The panel changes and focus follows</td></tr>
+<tr><td>Back to the catalogue</td><td>The search query is restored</td></tr>
+</table>
+
+<h2>7. Known limitations</h2>
+<ul>
+<li>The mock database lives in memory: new listings disappear when the server restarts.</li>
+<li>There is no sign-in, so anyone can publish and favourites stay in one browser.</li>
+<li>The interface is in Russian and Kazakh, but listing texts are shown in the language of the seller.</li>
+<li>All listings load at once. Beyond a few hundred the catalogue would need pagination.</li>
+<li>Opening a listing that does not exist logs the browser’s own “404” line in the console; the page itself shows a clear message.</li>
+</ul>
+</body>
+</html>

@@ -15,7 +15,7 @@ const TYPE_HINTS = {
 
 export function HomePage() {
   const { t } = useSettings();
-  const { data, error, isLoading, retry } = useFetch<Listing[]>("/listings?_sort=createdAt&_order=desc&_limit=3");
+  const { data, error, isLoading, retry } = useFetch<Listing[]>("/listings?_sort=createdAt&_order=desc&_limit=4");
   useDocumentTitle(t("navHome"));
 
   return (
@@ -31,7 +31,7 @@ export function HomePage() {
 
       <section aria-labelledby="types-title">
         <h2 id="types-title">{t("homeTypes")}</h2>
-        <ul className="grid">
+        <ul className="grid grid--fit">
           {LISTING_TYPES.map((type) => (
             <li key={type}>
               <Link to={`/listings?type=${type}`} className="tile">
