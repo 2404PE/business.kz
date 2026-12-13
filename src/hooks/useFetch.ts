@@ -14,10 +14,6 @@ export interface FetchState<T> {
   retry: () => void;
 }
 
-/**
- * Loads JSON from the API. The result is stored together with the request it belongs to,
- * so a stale answer is never shown and "loading" needs no separate state.
- */
 export function useFetch<T>(path: string): FetchState<T> {
   const [attempt, setAttempt] = useState(0);
   const [settled, setSettled] = useState<Settled<T>>({ key: "" });

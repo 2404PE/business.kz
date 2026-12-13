@@ -12,7 +12,6 @@ interface ListingCardProps {
   onToggleFavorite: (id: number) => void;
 }
 
-/** Memoised: typing in the search field or toggling one favourite must not redraw every card. */
 export const ListingCard = memo(function ListingCard({ listing, isFavorite, onToggleFavorite }: ListingCardProps) {
   const { t } = useSettings();
   const payback = paybackMonths(listing.price, listing.monthlyProfit);

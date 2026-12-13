@@ -8,13 +8,11 @@ interface ModalProps {
   children: ReactNode;
 }
 
-/** Native dialog: the browser traps focus, handles Escape and returns focus to the opener. */
 export function Modal({ title, onClose, children }: ModalProps) {
   const { t } = useSettings();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
-  // A layout effect cleans up while the dialog is still in the document, so focus can return.
   useLayoutEffect(() => {
     const dialog = ref.current;
     dialog?.showModal();
@@ -22,7 +20,7 @@ export function Modal({ title, onClose, children }: ModalProps) {
   }, []);
 
   function handleClose() {
-    // StrictMode closes and reopens the dialog at once; that late event must not close it.
+
     if (!ref.current?.open) onClose();
   }
 

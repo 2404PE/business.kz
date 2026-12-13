@@ -10,7 +10,6 @@ export function Layout() {
   const mainRef = useRef<HTMLElement>(null);
   const previousPath = useRef(pathname);
 
-  // A client-side transition does not move focus by itself, so screen readers would miss it.
   useEffect(() => {
     if (previousPath.current === pathname) return;
     previousPath.current = pathname;

@@ -16,11 +16,10 @@ interface FieldProps {
   placeholder?: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
-  /** Options of a select. */
+
   children?: ReactNode;
 }
 
-/** Controlled input, select or textarea with a label and an inline error. */
 export function Field({ label, error, required, as: Control = "input", onChange, children, ...rest }: FieldProps) {
   const { t } = useSettings();
   const id = useId();

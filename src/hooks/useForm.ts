@@ -9,7 +9,6 @@ interface Options<T> {
   onSubmit: (values: T) => Promise<void>;
 }
 
-/** State of a controlled form: values, validation, and the submit life cycle. */
 export function useForm<T extends Record<string, string>>({ initial, validate, onSubmit }: Options<T>) {
   const [values, setValues] = useState(initial);
   const [touched, setTouched] = useState<Partial<Record<keyof T, boolean>>>({});
@@ -18,7 +17,6 @@ export function useForm<T extends Record<string, string>>({ initial, validate, o
   const errors = validate(values);
   const isValid = Object.keys(errors).length === 0;
 
-  /** Everything a Field needs for one value. An error appears only after the field was left. */
   function fieldProps(name: keyof T & string) {
     return {
       name,

@@ -31,7 +31,7 @@ export default function SellPage() {
       const description = values.description.trim();
       const created = await createListing({
         title: values.title.trim(),
-        // Validation lets through only non-empty values, and the selects offer only known ones.
+
         type: values.type as ListingType,
         category: values.category as Category,
         city: values.city as City,

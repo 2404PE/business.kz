@@ -14,10 +14,6 @@ function useTabs(): TabsState {
   return tabs;
 }
 
-/**
- * Compound component: the parts share state through context, so the page decides
- * which tabs exist and where they go without passing the active tab around.
- */
 function TabsRoot({ defaultValue, children }: { defaultValue: string; children: ReactNode }) {
   const [active, select] = useState(defaultValue);
   const baseId = useId();

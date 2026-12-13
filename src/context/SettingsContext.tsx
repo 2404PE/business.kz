@@ -21,7 +21,7 @@ function preferredTheme(): Theme {
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [storedTheme, setTheme] = useLocalStorage<Theme>("theme", preferredTheme());
   const [storedLanguage, setLanguage] = useLocalStorage<Language>("language", "ru");
-  // The stored values can be edited by hand, so they are narrowed before use.
+
   const theme = storedTheme === "dark" ? "dark" : "light";
   const language = LANGUAGES.includes(storedLanguage) ? storedLanguage : "ru";
 

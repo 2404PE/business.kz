@@ -8,7 +8,6 @@ interface FormSubmitProps {
   status: "editing" | "sending" | "failed" | "sent";
 }
 
-/** Submit button with the reason it is disabled and the error of the last attempt. */
 export function FormSubmit({ label, isValid, status }: FormSubmitProps) {
   const { t } = useSettings();
   const hintId = useId();

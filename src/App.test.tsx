@@ -60,7 +60,7 @@ describe("favourites", () => {
     renderApp(<App />, "/listings");
     await user.click(await screen.findByRole("button", { name: `Добавить в избранное: ${coffeeShop.title}` }));
     await user.click(screen.getByRole("link", { name: /Избранное/ }));
-    // The catalogue stays on screen while the lazy page loads, so wait for the page itself.
+
     await screen.findByRole("heading", { level: 1, name: "Избранное" });
 
     await user.click(await screen.findByRole("button", { name: `Убрать из избранного: ${coffeeShop.title}` }));

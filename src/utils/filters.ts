@@ -23,7 +23,6 @@ function oneOf<T extends string>(allowed: readonly T[], value: string | null): T
   return allowed.find((item) => item === value);
 }
 
-/** Reads filters from the address bar; unknown values are dropped. */
 export function parseFilters(params: URLSearchParams): Filters {
   return {
     search: params.get("search") ?? "",
@@ -33,7 +32,6 @@ export function parseFilters(params: URLSearchParams): Filters {
   };
 }
 
-/** Address-bar form of the filters, without default values. */
 export function filtersToParams(filters: Filters): URLSearchParams {
   const params = new URLSearchParams();
   if (filters.search.trim()) params.set("search", filters.search.trim());
@@ -43,7 +41,6 @@ export function filtersToParams(filters: Filters): URLSearchParams {
   return params;
 }
 
-/** json-server request for the filters. */
 export function listingsPath(filters: Filters): string {
   const params = new URLSearchParams();
   if (filters.search.trim()) params.set("q", filters.search.trim());

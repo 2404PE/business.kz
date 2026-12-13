@@ -10,7 +10,7 @@ import type { Listing } from "../types";
 export default function FavoritesPage() {
   const { t } = useSettings();
   const { ids } = useFavorites();
-  // The whole catalogue is loaded once, so removing a favourite needs no new request.
+
   const { data, error, isLoading, retry } = useFetch<Listing[]>("/listings");
   const favorites = data?.filter((listing) => ids.includes(listing.id));
   useDocumentTitle(t("favoritesTitle"));

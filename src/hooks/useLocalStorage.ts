@@ -9,7 +9,6 @@ function read<T>(key: string, initial: T): T {
   }
 }
 
-/** useState that survives a reload and follows changes made in other tabs. */
 export function useLocalStorage<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(() => read(key, initial));
 
@@ -17,7 +16,7 @@ export function useLocalStorage<T>(key: string, initial: T) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Storage may be full or blocked; the value still works until reload.
+
     }
   }, [key, value]);
 
@@ -27,7 +26,7 @@ export function useLocalStorage<T>(key: string, initial: T) {
       try {
         setValue(JSON.parse(event.newValue) as T);
       } catch {
-        // Ignore a value written by something else.
+
       }
     }
     window.addEventListener("storage", onStorage);

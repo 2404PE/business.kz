@@ -17,13 +17,11 @@ export function ListingsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [filters, setFilters] = useState(() => parseFilters(searchParams));
 
-  // The field reacts at once, the request waits until typing stops.
   const search = useDebouncedValue(filters.search, SEARCH_DELAY);
   const applied = useMemo(() => ({ ...filters, search }), [filters, search]);
   const { data, error, isLoading, retry } = useFetch<Listing[]>(listingsPath(applied));
   useDocumentTitle(t("listingsTitle"));
 
-  // Keep filters in the address, so a reload, the Back button and a shared link restore them.
   useEffect(() => {
     const next = filtersToParams(applied).toString();
     if (next !== searchParams.toString()) setSearchParams(next, { replace: true });

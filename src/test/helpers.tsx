@@ -42,7 +42,6 @@ export function renderApp(ui: ReactNode, path = "/") {
 
 type Handler = (url: URL, init?: RequestInit) => { status?: number; body: unknown };
 
-/** Replaces the network. The handler sees the same address the mock API would. */
 export function mockApi(handler: Handler) {
   const fetchMock = vi.fn(async (input: string, init?: RequestInit) => {
     const { status = 200, body } = handler(new URL(input, "http://localhost"), init);

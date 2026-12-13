@@ -10,7 +10,6 @@ const ICONS = {
   it: Code,
 };
 
-/** Illustration of a category. With a label it is announced as an image, otherwise it is decorative. */
 export function Cover({ category, label }: { category: Category; label?: string }) {
   const Icon = ICONS[category];
   const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": true };

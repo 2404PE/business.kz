@@ -1,4 +1,4 @@
-/* Buttons */
+
 .button,
 .icon-button {
   display: inline-flex;
@@ -43,7 +43,6 @@
   margin-block: 1rem;
 }
 
-/* Header and footer */
 .header {
   border-bottom: 1px solid var(--border);
   background: var(--card);
@@ -125,7 +124,6 @@
   margin-bottom: 0;
 }
 
-/* Home */
 .hero {
   margin-bottom: 2rem;
   padding: clamp(1.25rem, 4vw, 3rem);
@@ -154,7 +152,6 @@
   border-color: var(--accent);
 }
 
-/* Cards */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
@@ -205,7 +202,6 @@
   outline: none;
 }
 
-/* The title link covers the card, so the whole card is clickable. */
 .card__link::after {
   content: "";
   position: absolute;
@@ -242,7 +238,6 @@
 .cover--production { background: var(--cover-production); color: var(--cover-production-ink); }
 .cover--it { background: var(--cover-it); color: var(--cover-it-ink); }
 
-/* Forms */
 .field {
   display: grid;
   align-content: start;
@@ -312,7 +307,6 @@
   font-weight: 400;
 }
 
-/* States */
 .status-message {
   margin-bottom: 1.5rem;
   padding: 2rem 1rem;
@@ -330,7 +324,6 @@
   justify-content: center;
 }
 
-/* Details */
 .back-link {
   display: inline-flex;
   align-items: center;
@@ -396,7 +389,6 @@
   font-weight: 600;
 }
 
-/* Modal */
 .modal {
   width: min(32rem, calc(100% - 2rem));
   padding: 1.25rem;

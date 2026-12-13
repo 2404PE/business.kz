@@ -6,7 +6,6 @@ import { HomePage } from "./pages/HomePage";
 import { ListingsPage } from "./pages/ListingsPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
-// Split off the pages a visitor may never open; the most visited pages stay in the main bundle.
 const ListingPage = lazy(() => import("./pages/ListingPage"));
 const FavoritesPage = lazy(() => import("./pages/FavoritesPage"));
 const SellPage = lazy(() => import("./pages/SellPage"));

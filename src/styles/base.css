@@ -20,12 +20,11 @@ body {
 }
 
 main {
-  /* Keeps the footer below the fold, so loading data does not shift the layout. */
+  
   min-height: 100vh;
   padding-block: 1.5rem 3rem;
 }
 
-/* Focused only by script after a route change. */
 main:focus {
   outline: none;
 }

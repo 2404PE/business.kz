@@ -9,7 +9,6 @@ interface StatusMessageProps {
   children?: ReactNode;
 }
 
-/** Shared look of the loading, error, empty and success states. */
 export function StatusMessage({ title, hint, role, children }: StatusMessageProps) {
   return (
     <div className="status-message" role={role}>

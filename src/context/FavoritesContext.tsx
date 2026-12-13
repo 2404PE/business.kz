@@ -11,7 +11,6 @@ const FavoritesContext = createContext<Favorites | null>(null);
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [stored, setIds] = useLocalStorage<number[]>("favorites", []);
 
-  // Stable identity: memoised cards receive it as a prop.
   const toggle = useCallback(
     (id: number) =>
       setIds((current) => {
