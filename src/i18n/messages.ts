@@ -6,6 +6,7 @@ const ru = {
   navFavorites: "Избранное",
   navSell: "Продать",
   navAbout: "О сервисе",
+  navLogin: "Войти",
   navRegister: "Регистрация",
   logout: "Выйти",
   themeDark: "Включить тёмную тему",
@@ -119,6 +120,8 @@ const ru = {
   errorDescription: "Опишите предложение, минимум 30 символов",
   errorPassword: "Минимум 6 символов",
   errorPasswordMatch: "Пароли не совпадают",
+  errorEmailTaken: "Пользователь с таким email уже зарегистрирован",
+  errorInvalidCredentials: "Неверный email или пароль",
 
   registerTitle: "Регистрация",
   registerIntro: "Создайте аккаунт, чтобы размещать объявления и сохранять избранное.",
@@ -127,6 +130,13 @@ const ru = {
   registerSubmit: "Зарегистрироваться",
   registerDone: "Вы успешно зарегистрировались, {name}!",
   registerAlready: "Вы вошли как {name} ({email}).",
+  registerHaveAccount: "Уже есть аккаунт?",
+
+  loginTitle: "Вход",
+  loginIntro: "Войдите в аккаунт с email и паролем, указанными при регистрации.",
+  loginSubmit: "Войти",
+  loginDone: "С возвращением, {name}!",
+  loginNoAccount: "Нет аккаунта?",
 
   aboutTitle: "О сервисе",
   aboutText: "business.kz помогает предпринимателям продать дело, которое больше не хочется вести, а покупателям — начать не с нуля.",
@@ -150,6 +160,7 @@ const kk: Record<MessageKey, string> = {
   navFavorites: "Таңдаулы",
   navSell: "Сату",
   navAbout: "Сервис туралы",
+  navLogin: "Кіру",
   navRegister: "Тіркелу",
   logout: "Шығу",
   themeDark: "Қараңғы тақырыпты қосу",
@@ -263,6 +274,8 @@ const kk: Record<MessageKey, string> = {
   errorDescription: "Ұсынысты сипаттаңыз, кемінде 30 таңба",
   errorPassword: "Кемінде 6 таңба",
   errorPasswordMatch: "Құпиясөздер сәйкес келмейді",
+  errorEmailTaken: "Бұл email бұрын тіркелген",
+  errorInvalidCredentials: "Email немесе құпиясөз қате",
 
   registerTitle: "Тіркелу",
   registerIntro: "Хабарландыру жариялау және таңдаулыларды сақтау үшін аккаунт ашыңыз.",
@@ -271,6 +284,13 @@ const kk: Record<MessageKey, string> = {
   registerSubmit: "Тіркелу",
   registerDone: "Сіз сәтті тіркелдіңіз, {name}!",
   registerAlready: "Сіз {name} ({email}) ретінде кірдіңіз.",
+  registerHaveAccount: "Аккаунтыңыз бар ма?",
+
+  loginTitle: "Кіру",
+  loginIntro: "Тіркелу кезінде көрсетілген email мен құпиясөзді енгізіңіз.",
+  loginSubmit: "Кіру",
+  loginDone: "Қош келдіңіз, {name}!",
+  loginNoAccount: "Аккаунтыңыз жоқ па?",
 
   aboutTitle: "Сервис туралы",
   aboutText: "business.kz кәсіпкерлерге енді жүргізгісі келмейтін ісін сатуға, ал сатып алушыларға нөлден бастамауға көмектеседі.",

@@ -69,3 +69,15 @@ export function validateRegistration(values: RegisterValues): Errors<RegisterVal
     confirmPassword: values.confirmPassword === values.password && values.confirmPassword.length > 0 ? undefined : "errorPasswordMatch",
   });
 }
+
+export type LoginValues = {
+  email: string;
+  password: string;
+};
+
+export function validateLogin(values: LoginValues): Errors<LoginValues> {
+  return dropEmpty<LoginValues>({
+    email: EMAIL.test(values.email.trim()) ? undefined : "errorEmail",
+    password: values.password.length >= 6 ? undefined : "errorPassword",
+  });
+}

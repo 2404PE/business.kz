@@ -1,4 +1,6 @@
-import { registerUser } from "../api/client";
+import { useState } from "react";
+import { Link } from "react-router";
+import { ApiError, registerUser } from "../api/client";
 import { Button, ButtonLink } from "../components/Button";
 import { Field } from "../components/Field";
 import { FormSubmit } from "../components/FormSubmit";
@@ -19,16 +21,25 @@ const EMPTY: RegisterValues = {
 export default function RegisterPage() {
   const { t } = useSettings();
   const { user, login, logout } = useAuth();
+  const [serverError, setServerError] = useState<string | null>(null);
   const form = useForm({
     initial: EMPTY,
     validate: (values) => validateRegistration(values),
     onSubmit: async (values) => {
-      const created = await registerUser({
-        name: values.name.trim(),
-        email: values.email.trim(),
-        password: values.password,
-      });
-      login({ id: created.id, name: created.name, email: created.email });
+      setServerError(null);
+      try {
+        const created = await registerUser({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          password: values.password,
+        });
+        login(created);
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 409) {
+          setServerError(t("errorEmailTaken"));
+        }
+        throw error;
+      }
     },
   });
   useDocumentTitle(t("registerTitle"));
@@ -70,8 +81,16 @@ export default function RegisterPage() {
         <Field label={t("fieldEmail")} type="email" required autoComplete="email" maxLength={120} {...form.fieldProps("email")} />
         <Field label={t("fieldPassword")} type="password" required autoComplete="new-password" maxLength={100} {...form.fieldProps("password")} />
         <Field label={t("fieldConfirmPassword")} type="password" required autoComplete="new-password" maxLength={100} {...form.fieldProps("confirmPassword")} />
-        <FormSubmit label={t("registerSubmit")} isValid={form.isValid} status={form.status} />
+        {serverError && <p className="field__error" role="alert">{serverError}</p>}
+        <FormSubmit
+          label={t("registerSubmit")}
+          isValid={form.isValid}
+          status={serverError ? "idle" : form.status}
+        />
       </form>
+      <p>
+        {t("registerHaveAccount")} <Link to="/login">{t("navLogin")}</Link>
+      </p>
     </>
   );
 }

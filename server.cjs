@@ -10,6 +10,7 @@ const ALLOWED = [
   { method: "GET", path: /^\/listings(\/\d+)?$/ },
   { method: "POST", path: /^\/listings$/ },
   { method: "POST", path: /^\/inquiries$/ },
+  { method: "GET", path: /^\/users$/ },
   { method: "POST", path: /^\/users$/ },
 ];
 

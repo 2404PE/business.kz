@@ -37,7 +37,10 @@ export function Header() {
                 </button>
               </li>
             ) : (
-              <li><NavLink to="/register">{t("navRegister")}</NavLink></li>
+              <>
+                <li><NavLink to="/login">{t("navLogin")}</NavLink></li>
+                <li><NavLink to="/register">{t("navRegister")}</NavLink></li>
+              </>
             )}
           </ul>
         </nav>
