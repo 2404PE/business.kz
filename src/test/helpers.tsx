@@ -2,6 +2,7 @@ import { render } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { vi } from "vitest";
+import { AuthProvider } from "../context/AuthContext";
 import { FavoritesProvider } from "../context/FavoritesContext";
 import { SettingsProvider } from "../context/SettingsContext";
 import type { Listing } from "../types";
@@ -33,9 +34,11 @@ export const closedStartup: Listing = {
 export function renderApp(ui: ReactNode, path = "/") {
   return render(
     <SettingsProvider>
-      <FavoritesProvider>
-        <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
-      </FavoritesProvider>
+      <AuthProvider>
+        <FavoritesProvider>
+          <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
+        </FavoritesProvider>
+      </AuthProvider>
     </SettingsProvider>,
   );
 }

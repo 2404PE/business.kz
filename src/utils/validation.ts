@@ -53,3 +53,19 @@ export function validateListing(
     description: minLength(values.description, 30, "errorDescription"),
   });
 }
+
+export type RegisterValues = {
+  name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+};
+
+export function validateRegistration(values: RegisterValues): Errors<RegisterValues> {
+  return dropEmpty<RegisterValues>({
+    name: minLength(values.name, 2, "errorName"),
+    email: EMAIL.test(values.email.trim()) ? undefined : "errorEmail",
+    password: values.password.length >= 6 ? undefined : "errorPassword",
+    confirmPassword: values.confirmPassword === values.password && values.confirmPassword.length > 0 ? undefined : "errorPasswordMatch",
+  });
+}

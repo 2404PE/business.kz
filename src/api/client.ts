@@ -1,4 +1,4 @@
-import type { Inquiry, Listing, NewListing } from "../types";
+import type { Inquiry, Listing, NewListing, NewUser, User } from "../types";
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? "/api";
 
@@ -32,3 +32,5 @@ function postJson<T>(path: string, body: unknown): Promise<T> {
 export const createListing = (listing: NewListing) => postJson<Listing>("/listings", listing);
 
 export const sendInquiry = (inquiry: Inquiry) => postJson<Inquiry>("/inquiries", inquiry);
+
+export const registerUser = (user: NewUser) => postJson<User>("/users", user);

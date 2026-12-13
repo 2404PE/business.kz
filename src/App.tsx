@@ -9,6 +9,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 const ListingPage = lazy(() => import("./pages/ListingPage"));
 const FavoritesPage = lazy(() => import("./pages/FavoritesPage"));
 const SellPage = lazy(() => import("./pages/SellPage"));
+const RegisterPage = lazy(() => import("./pages/RegisterPage"));
 
 export function App() {
   return (
@@ -19,6 +20,7 @@ export function App() {
         <Route path="listings/:id" element={<ListingPage />} />
         <Route path="favorites" element={<FavoritesPage />} />
         <Route path="sell" element={<SellPage />} />
+        <Route path="register" element={<RegisterPage />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

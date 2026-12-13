@@ -1,5 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import { Link, NavLink } from "react-router";
+import { useAuth } from "../context/AuthContext";
 import { useFavorites } from "../context/FavoritesContext";
 import { useSettings } from "../context/SettingsContext";
 import { LANGUAGES } from "../i18n/messages";
@@ -8,6 +9,7 @@ const LANGUAGE_NAMES = { ru: "Русский", kk: "Қазақша" };
 
 export function Header() {
   const { t, theme, toggleTheme, language, setLanguage } = useSettings();
+  const { user, logout } = useAuth();
   const { ids } = useFavorites();
 
   return (
@@ -28,6 +30,15 @@ export function Header() {
             </li>
             <li><NavLink to="/sell">{t("navSell")}</NavLink></li>
             <li><NavLink to="/about">{t("navAbout")}</NavLink></li>
+            {user ? (
+              <li>
+                <button type="button" className="button button--secondary" onClick={logout}>
+                  {user.name} · {t("logout")}
+                </button>
+              </li>
+            ) : (
+              <li><NavLink to="/register">{t("navRegister")}</NavLink></li>
+            )}
           </ul>
         </nav>
         <div className="header__settings">
