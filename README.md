@@ -42,6 +42,8 @@ through the form lives in memory and resets on restart.
 | `/listings/:id` | Listing details and a message to the seller |
 | `/favorites` | Saved listings |
 | `/sell` | Form that adds a listing |
+| `/register` | Registration |
+| `/login` | Sign-in |
 | `/about` | About the service |
 | `*` | 404 page |
 
@@ -55,6 +57,8 @@ A mock REST API built on json-server (`server.cjs`, seed data in `mock/db.json`)
 | `GET /api/listings/:id` | one listing |
 | `POST /api/listings` | add a listing |
 | `POST /api/inquiries` | message to the seller (write-only: it holds contact details) |
+| `GET /api/users?email=` | find a user by e-mail (registration and sign-in) |
+| `POST /api/users` | register a user |
 
 Set `VITE_API_URL` at build time to use another server.
 
@@ -65,12 +69,12 @@ Set `VITE_API_URL` at build time to use another server.
 | F1 | `src/components` — 13 component files |
 | F2 | `ListingsPage`, `FilterBar`, `FavoriteButton` |
 | F3 | `useFetch` (abort), `useDebouncedValue` (timer), `useLocalStorage` (listener) |
-| F4 | `SettingsContext` (theme, language), `FavoritesContext` |
+| F4 | `SettingsContext` (theme, language), `FavoritesContext`, `AuthContext` (signed-in user) |
 | F5 | `App.tsx`, `Layout`, `Header` |
-| F6 | `SellPage`, `InquiryForm`, `useForm`, `utils/validation.ts` |
+| F6 | `SellPage`, `InquiryForm`, `RegisterPage`, `LoginPage`, `useForm`, `utils/validation.ts` |
 | F7 | `api/client.ts`, `useFetch`, `StatusMessage` |
-| F8 | `useFetch` (4 pages), `useForm` (2 forms), `useLocalStorage` (3 values) |
-| F9 | `React.memo` + `useCallback` (cards), debounced search, `React.lazy` (3 pages) |
+| F8 | `useFetch` (4 pages), `useForm` (4 forms), `useLocalStorage` (4 values) |
+| F9 | `React.memo` + `useCallback` (cards), debounced search, `React.lazy` (5 pages) |
 | F10 | compound component `Tabs` |
 | F11 | `src/styles` |
 | F12 | semantic HTML, skip link, focus management, native `<dialog>` |
